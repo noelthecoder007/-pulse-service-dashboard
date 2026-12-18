@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse | Service overview</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="wrap row">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#5046e5"/><path d="M5 18h6l4-11 5 20 3-9h6" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+  <b>Pulse</b><span class="descriptor">Operations Dashboard</span>
+  <span id="coverage" class="row"></span><button class="box" id="notes" aria-haspopup="dialog"><i data-icon="book"></i>Data Notes</button>
+</div></header>
+<main class="wrap">
+  <h1 tabindex="-1">Service overview</h1>
+  <p id="scope" role="status"></p>
+  <form class="row">
+    <label class="box"><i data-icon="layers"></i><select id="service" aria-label="Service"><option value="">All services</option></select></label>
+    <div class="box dates"><input type="date" id="start" aria-label="From"><span>–</span><input type="date" id="end" aria-label="Through"></div>
+    <div class="segments" id="presets" role="group" aria-label="Date presets">
+      <button type="button" data-days="7">Last 7 days</button><button type="button" data-days="14">Last 14 days</button><button type="button" data-days="0">Full dataset</button>
+    </div>
+    <button type="reset"><i data-icon="reset"></i>Reset filters</button>
+  </form>
+  <div id="status" role="status">Loading usage…</div>
+  <div id="results" hidden>
+    <aside hidden></aside>
+    <section id="cards" aria-label="Key metrics"></section>
+    <section class="panel trends">
+      <div class="row heading"><div><h2 id="title"></h2><div id="period"></div></div>
+        <div class="segments" id="metrics" role="group" aria-label="Chart metric"></div>
+      </div>
+      <div id="chart" tabindex="0" role="slider" aria-valuemin="1" aria-label="Daily values, use left and right arrows"></div>
+    </section>
+    <section class="panel breakdown">
+      <div class="row heading"><h2>Service breakdown</h2>
+        <div class="box search"><i data-icon="search"></i><input id="search" type="search" placeholder="Search services" aria-label="Search services"><button id="clear" aria-label="Clear search" hidden><i data-icon="close"></i></button></div>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Service metrics">
+        <table><thead><tr></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog aria-labelledby="noteTitle">
+  <form method="dialog" class="row heading"><h2 id="noteTitle">Data Notes</h2><button aria-label="Close notes" autofocus><i data-icon="close"></i></button></form>
+  <div class="content">
+    <h3>October 2026 · 239 of 241 records used</h3>
+    <p>“Partial” means a reading is missing or excluded. Totals may be understated and error rates reflect only recorded traffic.</p>
+    <h3>Two payments records excluded</h3>
+    <p>We counted the October 12 duplicate once. On October 19, we kept the lowercase payments-api record. The conflicting entry might belong to web-gateway, but we couldn’t confirm it. That service has no reading for October 19.</p>
+    <h3>One charge pending review</h3>
+    <p>Search reported a negative charge on October 9. We kept its traffic and excluded the charge until someone confirms whether it was a credit.</p>
+    <h3>Two missing latency readings</h3>
+    <p>Media-resize on October 5 and auth-api on October 15 have no p95 reading. Their other metrics still count.</p>
+    <h3>How to read the metrics</h3>
+    <div id="definitions"></div>
+    <p>Cards compare complete selections with the immediately preceding period of equal length when both have complete readings for that metric. A rise from 1% to 2% is one percentage point (pp).</p>
+    <p>The alert shows the largest error rate increase of at least 0.5 percentage points between two consecutive complete weeks ending on the selected end date. Shorter ranges use two equal periods, skipping the first day if needed.</p>
+  </div>
+</dialog>
+<script type="module" src="/app.mjs"></script>
+</html>
